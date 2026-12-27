@@ -1,0 +1,1978 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Shirt & Co. — Men's & Women's Shirts</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              ink: "#1c1f26",
+              linen: "#f4ede0",
+              paper: "#fbf8f1",
+              stone: "#8a8371",
+              hairline: "#ddd4bf",
+
+              indigo: "#2f4faf",
+              "indigo-deep": "#1f3480",
+
+              gold: "#e0a02a",
+              "gold-deep": "#b87c14",
+
+              rust: "#e05a2b",
+              coral: "#f2694f",
+
+              teal: "#1f8f7a",
+              berry: "#c23566",
+              moss: "#6f8c3f"
+            }
+          },
+
+          fontFamily: {
+            display: [
+              '"Fraunces"',
+              "ui-serif",
+              "Georgia",
+              "serif"
+            ],
+
+            sans: [
+              '"Inter"',
+              "ui-sans-serif",
+              "system-ui",
+              "sans-serif"
+            ]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS -->
+  <style>
+
+    :root {
+      --ink: #1c1f26;
+      --linen: #f4ede0;
+      --paper: #fbf8f1;
+      --stone: #8a8371;
+      --hairline: #ddd4bf;
+
+      --indigo: #2f4faf;
+      --indigo-deep: #1f3480;
+
+      --gold: #e0a02a;
+      --gold-deep: #b87c14;
+
+      --rust: #e05a2b;
+      --coral: #f2694f;
+
+      --teal: #1f8f7a;
+      --berry: #c23566;
+      --moss: #6f8c3f;
+
+      --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+      --fast: 0.15s;
+
+      --lift-shadow:
+        0 6px 16px -6px rgba(28, 31, 38, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--linen);
+      color: var(--ink);
+      font-family:
+        "Inter",
+        ui-sans-serif,
+        system-ui,
+        sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+      font-family:
+        "Fraunces",
+        ui-serif,
+        Georgia,
+        serif;
+    }
+
+    *:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 2px;
+    }
+
+    /* --------------------------------
+       NAVIGATION
+    -------------------------------- */
+
+    .nav-link {
+      position: relative;
+      font-size: 0.925rem;
+      color: var(--ink);
+      padding: 0.25rem 0.5rem;
+
+      transition:
+        color var(--fast) var(--ease);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0.05rem;
+
+      height: 1px;
+
+      background: var(--indigo);
+
+      transform: scaleX(0);
+      transform-origin: left;
+
+      transition:
+        transform var(--fast) var(--ease);
+    }
+
+    .nav-link:hover {
+      color: var(--indigo);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* --------------------------------
+       BUTTONS
+    -------------------------------- */
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--linen);
+
+      padding: 0.75rem 1.5rem;
+
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+
+      border: none;
+      cursor: pointer;
+
+      transition:
+        background-color var(--fast) var(--ease),
+        transform var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--indigo-deep);
+      transform: translateY(-1px);
+      box-shadow: var(--lift-shadow);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+
+      border: 1px solid var(--ink);
+
+      padding: 0.7rem 1.4rem;
+
+      font-size: 0.9rem;
+
+      cursor: pointer;
+
+      transition:
+        background-color var(--fast) var(--ease),
+        color var(--fast) var(--ease),
+        transform var(--fast) var(--ease);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ink);
+      color: var(--linen);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      background-color: var(--rust);
+      color: var(--paper);
+
+      padding: 0.75rem 1.5rem;
+
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+
+      border: none;
+      cursor: pointer;
+
+      transition:
+        background-color var(--fast) var(--ease),
+        transform var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--gold-deep);
+      transform: translateY(-1px);
+
+      box-shadow:
+        0 6px 16px -6px rgba(224, 90, 43, 0.45);
+    }
+
+    /* --------------------------------
+       PRICE
+    -------------------------------- */
+
+    .price-tag {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .price-tag--sale {
+      color: var(--rust);
+      font-weight: 600;
+    }
+
+    .price-tag--was {
+      color: var(--stone);
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+
+    /* --------------------------------
+       FORM FIELDS
+    -------------------------------- */
+
+    .field {
+      border: 1px solid #c9c3b3;
+      background: var(--paper);
+
+      padding: 0.65rem 0.85rem;
+
+      width: 100%;
+
+      font-size: 0.925rem;
+
+      transition:
+        border-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+    .field:hover {
+      border-color: var(--stone);
+    }
+
+    .field:focus {
+      outline: none;
+
+      border-color: var(--indigo);
+
+      box-shadow:
+        0 0 0 3px
+        color-mix(
+          in srgb,
+          var(--indigo) 18%,
+          transparent
+        );
+    }
+
+    /* --------------------------------
+       CARD
+    -------------------------------- */
+
+    .card-hairline {
+      border: 1px solid var(--hairline);
+
+      transition:
+        border-color var(--fast) var(--ease),
+        transform var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+    .card-hairline:hover {
+      border-color: var(--stone);
+
+      transform: translateY(-2px);
+
+      box-shadow: var(--lift-shadow);
+    }
+
+    /* --------------------------------
+       CART BADGE
+    -------------------------------- */
+
+    .badge-dot {
+      background-color: var(--indigo);
+      color: white;
+
+      font-size: 0.65rem;
+
+      min-width: 1.1rem;
+      height: 1.1rem;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 9999px;
+
+      padding: 0 0.3rem;
+    }
+
+    /* --------------------------------
+       PILLS
+    -------------------------------- */
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+
+      font-size: 0.7rem;
+      font-weight: 600;
+
+      letter-spacing: 0.01em;
+
+      padding: 0.2rem 0.55rem;
+
+      border-radius: 9999px;
+    }
+
+    .pill--new {
+      background-color:
+        color-mix(
+          in srgb,
+          var(--teal) 22%,
+          var(--paper)
+        );
+
+      color: var(--teal);
+    }
+
+    .pill--sale {
+      background-color:
+        color-mix(
+          in srgb,
+          var(--rust) 22%,
+          var(--paper)
+        );
+
+      color: var(--rust);
+    }
+
+    .pill--limited {
+      background-color:
+        color-mix(
+          in srgb,
+          var(--berry) 22%,
+          var(--paper)
+        );
+
+      color: var(--berry);
+    }
+
+    .pill--stock {
+      background-color:
+        color-mix(
+          in srgb,
+          var(--moss) 22%,
+          var(--paper)
+        );
+
+      color: var(--moss);
+    }
+
+    /* --------------------------------
+       HERO CAROUSEL
+    -------------------------------- */
+
+    .carousel {
+      position: relative;
+
+      overflow: hidden;
+
+      border: 1px solid var(--hairline);
+
+      background: var(--paper);
+    }
+
+    .carousel-track {
+      display: flex;
+
+      transition:
+        transform 0.5s var(--ease);
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+
+      min-height: 22rem;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: center;
+
+      padding: 2.5rem;
+
+      color: var(--paper);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+
+      top: 50%;
+
+      transform: translateY(-50%);
+
+      width: 2.25rem;
+      height: 2.25rem;
+
+      border: none;
+
+      border-radius: 9999px;
+
+      background:
+        color-mix(
+          in srgb,
+          var(--ink) 55%,
+          transparent
+        );
+
+      color: var(--paper);
+
+      font-size: 1.2rem;
+
+      line-height: 1;
+
+      cursor: pointer;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      transition:
+        background-color var(--fast) var(--ease),
+        transform var(--fast) var(--ease);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--ink);
+
+      transform:
+        translateY(-50%)
+        scale(1.06);
+    }
+
+    .carousel-arrow--prev {
+      left: 0.85rem;
+    }
+
+    .carousel-arrow--next {
+      right: 0.85rem;
+    }
+
+    .carousel-dots {
+      position: absolute;
+
+      left: 0;
+      right: 0;
+
+      bottom: 0.9rem;
+
+      display: flex;
+
+      justify-content: center;
+
+      gap: 0.4rem;
+    }
+
+    .carousel-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+
+      border-radius: 9999px;
+
+      border: none;
+
+      background:
+        color-mix(
+          in srgb,
+          var(--paper) 55%,
+          transparent
+        );
+
+      cursor: pointer;
+
+      padding: 0;
+
+      transition:
+        width var(--fast) var(--ease),
+        background-color var(--fast) var(--ease);
+    }
+
+    .carousel-dot.is-active {
+      width: 1.15rem;
+
+      background: var(--paper);
+    }
+
+    /* --------------------------------
+       ACTIVE NAV
+    -------------------------------- */
+
+    .nav-link.active {
+      color: var(--indigo);
+      font-weight: 600;
+    }
+
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* --------------------------------
+       PRODUCT IMAGE
+    -------------------------------- */
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition:
+        transform 0.3s var(--ease);
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    /* --------------------------------
+       MOBILE
+    -------------------------------- */
+
+    @media (max-width: 640px) {
+
+      .carousel-slide {
+        min-height: 24rem;
+        padding: 1.75rem;
+      }
+
+      .carousel-slide h1 {
+        font-size: 2.25rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- ==========================================
+       HEADER
+  =========================================== -->
+
+  <header class="border-b card-hairline">
+
+    <div
+      class="max-w-6xl mx-auto px-6 py-4
+             flex items-center justify-between"
+    >
+
+      <!-- Logo -->
+
+      <a
+        href="index.html"
+        class="font-display text-2xl tracking-tight"
+      >
+        Shirt & Co.
+      </a>
+
+
+      <!-- Navigation -->
+
+      <nav class="hidden md:flex items-center gap-6">
+
+        <a
+          href="index.html?gender=men"
+          class="nav-link"
+          data-nav-gender="men"
+        >
+          Men
+        </a>
+
+        <a
+          href="index.html?gender=women"
+          class="nav-link"
+          data-nav-gender="women"
+        >
+          Women
+        </a>
+
+        <a
+          href="index.html"
+          class="nav-link"
+          data-nav-gender="all"
+        >
+          All Shirts
+        </a>
+
+      </nav>
+
+
+      <!-- Right Navigation -->
+
+      <div class="flex items-center gap-4">
+
+        <a
+          href="cart.html"
+          class="nav-link relative"
+        >
+
+          Cart
+
+          <span
+            id="cart-count"
+            class="badge-dot absolute -top-2 -right-3 hidden"
+          >
+            0
+          </span>
+
+        </a>
+
+
+        <div
+          id="nav-account"
+          class="flex items-center gap-3"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ==========================================
+       HERO
+  =========================================== -->
+
+  <section class="max-w-6xl mx-auto px-6 py-10">
+
+    <div
+      class="carousel"
+      id="hero-carousel"
+      style="min-height: 22rem;"
+    >
+
+      <div
+        class="carousel-track"
+        id="hero-track"
+      >
+
+        <!-- ==================================
+             ALL SHIRTS HERO
+        =================================== -->
+
+        <div
+          class="carousel-slide hero-slide"
+          data-gender="all"
+
+          style="
+            background:
+              linear-gradient(
+                120deg,
+                var(--indigo),
+                var(--indigo-deep)
+              ),
+              url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=1400')
+              center/cover;
+
+            background-blend-mode: multiply;
+
+            min-height: 22rem;
+
+            align-items: flex-start;
+          "
+        >
+
+          <p
+            class="text-sm tracking-wide mb-3 opacity-90"
+          >
+            New season
+          </p>
+
+          <h1
+            class="
+              font-display
+              text-4xl
+              md:text-5xl
+              leading-[1.05]
+              mb-5
+              max-w-lg
+            "
+          >
+            Shirts, cut to actually fit your week.
+          </h1>
+
+          <p
+            class="mb-7 max-w-sm opacity-90"
+          >
+            Oxford weaves for the office,
+            linen for the heat,
+            and denim for everything in between.
+          </p>
+
+          <div class="hero-buttons flex gap-3">
+
+            <a
+              href="#catalog"
+              class="btn-accent"
+            >
+              Shop the collection
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================
+             MEN HERO
+        =================================== -->
+
+        <div
+          class="carousel-slide hero-slide"
+          data-gender="men"
+
+          style="
+            background:
+              linear-gradient(
+                120deg,
+                var(--indigo),
+                var(--indigo-deep)
+              ),
+              url('https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=1400')
+              center/cover;
+
+            background-blend-mode: multiply;
+
+            min-height: 22rem;
+
+            align-items: flex-start;
+          "
+        >
+
+          <p
+            class="text-sm tracking-wide mb-3 opacity-90"
+          >
+            Men's collection
+          </p>
+
+          <h1
+            class="
+              font-display
+              text-4xl
+              md:text-5xl
+              leading-[1.05]
+              mb-5
+              max-w-lg
+            "
+          >
+            Shirts made for every man's week.
+          </h1>
+
+          <p
+            class="mb-7 max-w-sm opacity-90"
+          >
+            Oxford shirts for work,
+            linen for warm days,
+            and casual styles for every weekend.
+          </p>
+
+          <div class="hero-buttons flex gap-3">
+
+            <a
+              href="#catalog"
+              class="btn-accent"
+            >
+              Shop men's shirts
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- ==================================
+             WOMEN HERO
+        =================================== -->
+
+        <div
+          class="carousel-slide hero-slide"
+          data-gender="women"
+
+          style="
+            background:
+              linear-gradient(
+                120deg,
+                var(--indigo),
+                var(--indigo-deep)
+              ),
+              url('https://images.unsplash.com/photo-1551803091-e20673f15770?w=1400')
+              center/cover;
+
+            background-blend-mode: multiply;
+
+            min-height: 22rem;
+
+            align-items: flex-start;
+          "
+        >
+
+          <p
+            class="text-sm tracking-wide mb-3 opacity-90"
+          >
+            Women's collection
+          </p>
+
+          <h1
+            class="
+              font-display
+              text-4xl
+              md:text-5xl
+              leading-[1.05]
+              mb-5
+              max-w-lg
+            "
+          >
+            Shirts designed for your everyday.
+          </h1>
+
+          <p
+            class="mb-7 max-w-sm opacity-90"
+          >
+            Elegant blouses, relaxed shirts,
+            and modern styles made for every occasion.
+          </p>
+
+          <div class="hero-buttons flex gap-3">
+
+            <a
+              href="#catalog"
+              class="btn-accent"
+            >
+              Shop women's shirts
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Carousel buttons -->
+
+      <button
+        class="carousel-arrow carousel-arrow--prev"
+        id="hero-prev"
+        aria-label="Previous slide"
+      >
+        ‹
+      </button>
+
+      <button
+        class="carousel-arrow carousel-arrow--next"
+        id="hero-next"
+        aria-label="Next slide"
+      >
+        ›
+      </button>
+
+
+      <!-- Dots -->
+
+      <div
+        class="carousel-dots"
+        id="hero-dots"
+      ></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       CATALOG
+  =========================================== -->
+
+  <section
+    id="catalog"
+    class="max-w-6xl mx-auto px-6 pb-20"
+  >
+
+    <!-- Catalog Header -->
+
+    <div
+      class="
+        flex
+        flex-wrap
+        items-end
+        justify-between
+        gap-4
+        border-t
+        card-hairline
+        pt-8
+        mb-8
+      "
+    >
+
+      <div>
+
+        <h2
+          id="catalog-title"
+          class="font-display text-2xl mb-1"
+        >
+          The full catalog
+        </h2>
+
+        <p
+          class="text-sm text-stone-500"
+          id="result-count"
+        >
+          Loading shirts…
+        </p>
+
+      </div>
+
+
+      <!-- Filters -->
+
+      <form
+        id="filter-form"
+        class="
+          flex
+          flex-wrap
+          gap-3
+          items-center
+        "
+      >
+
+        <input
+          type="text"
+          name="search"
+          placeholder="Search shirts…"
+          class="field w-48"
+        >
+
+
+        <select
+          name="gender"
+          class="field w-36"
+        >
+
+          <option value="">
+            All genders
+          </option>
+
+          <option value="men">
+            Men
+          </option>
+
+          <option value="women">
+            Women
+          </option>
+
+          <option value="unisex">
+            Unisex
+          </option>
+
+        </select>
+
+
+        <select
+          name="category"
+          id="category-select"
+          class="field w-40"
+        >
+
+          <option value="">
+            All categories
+          </option>
+
+        </select>
+
+
+        <select
+          name="sort"
+          class="field w-40"
+        >
+
+          <option value="newest">
+            Newest
+          </option>
+
+          <option value="price_asc">
+            Price: Low to High
+          </option>
+
+          <option value="price_desc">
+            Price: High to Low
+          </option>
+
+        </select>
+
+
+        <button
+          type="submit"
+          class="btn-secondary"
+        >
+          Apply
+        </button>
+
+      </form>
+
+    </div>
+
+
+    <!-- Products -->
+
+    <div
+      id="product-grid"
+      class="
+        grid
+        sm:grid-cols-2
+        lg:grid-cols-3
+        gap-8
+      "
+    ></div>
+
+
+    <!-- Pagination -->
+
+    <div
+      class="
+        flex
+        justify-center
+        gap-3
+        mt-10
+      "
+      id="pagination"
+    ></div>
+
+  </section>
+
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+
+  <footer class="border-t card-hairline">
+
+    <div
+      class="
+        max-w-6xl
+        mx-auto
+        px-6
+        py-8
+        text-sm
+        text-stone-500
+        flex
+        justify-between
+        gap-4
+        flex-wrap
+      "
+    >
+
+      <span>
+        © 2026 Shirt & Co.
+      </span>
+
+      <span>
+        Built with Flask, MongoDB & Tailwind CSS.
+      </span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- ==========================================
+       API + NAV
+  =========================================== -->
+
+  <script src="js/api.js"></script>
+
+  <script src="js/nav.js"></script>
+
+
+  <!-- ==========================================
+       PAGE JAVASCRIPT
+  =========================================== -->
+
+  <script>
+
+    /* ------------------------------------------
+       URL PARAMETERS
+    ------------------------------------------ */
+
+    const params =
+      new URLSearchParams(
+        window.location.search
+      );
+
+    const urlGender =
+      params.get("gender");
+
+    let currentPage = 1;
+
+
+    /* ------------------------------------------
+       PAGE TITLE / CATALOG TITLE
+    ------------------------------------------ */
+
+    function updatePageContent() {
+
+      const catalogTitle =
+        document.getElementById(
+          "catalog-title"
+        );
+
+      const title =
+        document.querySelector("title");
+
+
+      if (urlGender === "men") {
+
+        catalogTitle.textContent =
+          "Men's Shirts";
+
+        title.textContent =
+          "Shirt & Co. — Men's Shirts";
+
+      }
+
+      else if (urlGender === "women") {
+
+        catalogTitle.textContent =
+          "Women's Shirts";
+
+        title.textContent =
+          "Shirt & Co. — Women's Shirts";
+
+      }
+
+      else {
+
+        catalogTitle.textContent =
+          "The full catalog";
+
+        title.textContent =
+          "Shirt & Co. — Men's & Women's Shirts";
+
+      }
+
+    }
+
+
+    /* ------------------------------------------
+       ACTIVE NAVIGATION
+    ------------------------------------------ */
+
+    function updateActiveNavigation() {
+
+      const links =
+        document.querySelectorAll(
+          "[data-nav-gender]"
+        );
+
+      links.forEach(link => {
+
+        const linkGender =
+          link.dataset.navGender;
+
+        let active = false;
+
+        if (
+          !urlGender &&
+          linkGender === "all"
+        ) {
+          active = true;
+        }
+
+        if (
+          urlGender === linkGender
+        ) {
+          active = true;
+        }
+
+        link.classList.toggle(
+          "active",
+          active
+        );
+
+      });
+
+    }
+
+
+    /* ------------------------------------------
+       LOAD CATEGORIES
+    ------------------------------------------ */
+
+    async function loadCategories() {
+
+      try {
+
+        const meta =
+          await apiFetch(
+            "/products/meta/categories"
+          );
+
+        const select =
+          document.getElementById(
+            "category-select"
+          );
+
+        meta.categories.forEach(category => {
+
+          const option =
+            document.createElement(
+              "option"
+            );
+
+          option.value = category;
+
+          option.textContent =
+            category.charAt(0).toUpperCase()
+            +
+            category.slice(1);
+
+          if (
+            params.get("category") ===
+            category
+          ) {
+
+            option.selected = true;
+
+          }
+
+          select.appendChild(option);
+
+        });
+
+      }
+
+      catch (error) {
+
+        console.warn(
+          "Could not load categories:",
+          error
+        );
+
+      }
+
+    }
+
+
+    /* ------------------------------------------
+       PRODUCT GENDER COLORS
+    ------------------------------------------ */
+
+    const GENDER_PILL = {
+
+      men: "pill--new",
+
+      women: "pill--limited",
+
+      unisex: "pill--stock"
+
+    };
+
+
+    /* ------------------------------------------
+       PRODUCT CARD
+    ------------------------------------------ */
+
+    function productCard(product) {
+
+      const pillClass =
+        GENDER_PILL[product.gender]
+        ||
+        "pill--stock";
+
+
+      return `
+
+        <a
+          href="product.html?id=${product._id}"
+          class="
+            group
+            block
+            card-hairline
+            p-3
+            product-card
+          "
+        >
+
+          <div
+            class="
+              overflow-hidden
+              bg-white/40
+              aspect-[4/5]
+              mb-3
+            "
+          >
+
+            <img
+              src="${product.image_url}"
+              alt="${product.name}"
+              class="product-image"
+            >
+
+          </div>
+
+
+          <div
+            class="
+              flex
+              justify-between
+              items-start
+              gap-2
+            "
+          >
+
+            <div>
+
+              <p class="font-medium">
+                ${product.name}
+              </p>
+
+              <span
+                class="
+                  pill
+                  ${pillClass}
+                  mt-1
+                  capitalize
+                "
+              >
+                ${product.gender}
+                ·
+                ${product.category}
+              </span>
+
+            </div>
+
+
+            <p
+              class="
+                price-tag
+                whitespace-nowrap
+              "
+            >
+              $${Number(product.price).toFixed(2)}
+            </p>
+
+          </div>
+
+        </a>
+
+      `;
+
+    }
+
+
+    /* ------------------------------------------
+       LOAD PRODUCTS
+    ------------------------------------------ */
+
+    async function loadProducts(
+      page = 1
+    ) {
+
+      currentPage = page;
+
+
+      const form =
+        document.getElementById(
+          "filter-form"
+        );
+
+
+      const formData =
+        new FormData(form);
+
+
+      const query =
+        new URLSearchParams();
+
+
+      for (
+        const [key, value]
+        of formData.entries()
+      ) {
+
+        if (value) {
+
+          query.set(
+            key,
+            value
+          );
+
+        }
+
+      }
+
+
+      /*
+        IMPORTANT
+
+        URL gender has priority.
+
+        Example:
+
+        index.html?gender=women
+
+        always loads women products
+        unless user intentionally changes
+        the gender dropdown and clicks Apply.
+      */
+
+      if (
+        urlGender &&
+        !formData.get("gender")
+      ) {
+
+        query.set(
+          "gender",
+          urlGender
+        );
+
+      }
+
+
+      query.set(
+        "page",
+        page
+      );
+
+
+      query.set(
+        "limit",
+        9
+      );
+
+
+      const resultCount =
+        document.getElementById(
+          "result-count"
+        );
+
+
+      resultCount.textContent =
+        "Loading shirts…";
+
+
+      try {
+
+        const data =
+          await apiFetch(
+            `/products?${query.toString()}`
+          );
+
+
+        const grid =
+          document.getElementById(
+            "product-grid"
+          );
+
+
+        if (
+          data.items &&
+          data.items.length
+        ) {
+
+          grid.innerHTML =
+            data.items
+              .map(productCard)
+              .join("");
+
+        }
+
+        else {
+
+          grid.innerHTML = `
+
+            <p
+              class="
+                text-stone-500
+                col-span-full
+                py-12
+                text-center
+              "
+            >
+              No shirts match those filters yet.
+            </p>
+
+          `;
+
+        }
+
+
+        resultCount.textContent =
+          `${data.total} shirt${data.total === 1 ? "" : "s"} found`;
+
+
+        renderPagination(
+          data.page,
+          data.pages
+        );
+
+      }
+
+      catch (error) {
+
+        console.error(
+          "Products error:",
+          error
+        );
+
+
+        resultCount.textContent =
+          "Couldn't load products. Is the backend running?";
+
+
+        document.getElementById(
+          "product-grid"
+        ).innerHTML = `
+
+          <p
+            class="
+              text-stone-500
+              col-span-full
+              py-12
+              text-center
+            "
+          >
+            Unable to load products.
+          </p>
+
+        `;
+
+      }
+
+    }
+
+
+    /* ------------------------------------------
+       PAGINATION
+    ------------------------------------------ */
+
+    function renderPagination(
+      page,
+      pages
+    ) {
+
+      const element =
+        document.getElementById(
+          "pagination"
+        );
+
+
+      element.innerHTML = "";
+
+
+      if (!pages || pages <= 1) {
+
+        return;
+
+      }
+
+
+      for (
+        let i = 1;
+        i <= pages;
+        i++
+      ) {
+
+        const button =
+          document.createElement(
+            "button"
+          );
+
+
+        button.textContent = i;
+
+
+        button.className = `
+
+          px-3
+          py-1
+          text-sm
+          border
+          transition-colors
+          duration-150
+
+          ${
+            i === page
+
+              ? "bg-[var(--ink)] text-[var(--linen)] border-[var(--ink)]"
+
+              : "border-stone-300 hover:border-[var(--ink)]"
+          }
+
+        `;
+
+
+        button.addEventListener(
+          "click",
+          () => loadProducts(i)
+        );
+
+
+        element.appendChild(
+          button
+        );
+
+      }
+
+    }
+
+
+    /* ------------------------------------------
+       FILTER SUBMIT
+    ------------------------------------------ */
+
+    document
+      .getElementById("filter-form")
+      .addEventListener(
+        "submit",
+        event => {
+
+          event.preventDefault();
+
+          loadProducts(1);
+
+        }
+      );
+
+
+    /* ------------------------------------------
+       SET GENDER DROPDOWN
+    ------------------------------------------ */
+
+    const genderSelect =
+      document.querySelector(
+        'select[name="gender"]'
+      );
+
+
+    if (urlGender) {
+
+      genderSelect.value =
+        urlGender;
+
+    }
+
+
+    /* ------------------------------------------
+       HERO CAROUSEL
+    ------------------------------------------ */
+
+    function setupHero() {
+
+      const track =
+        document.getElementById(
+          "hero-track"
+        );
+
+
+      const dots =
+        document.getElementById(
+          "hero-dots"
+        );
+
+
+      const previousButton =
+        document.getElementById(
+          "hero-prev"
+        );
+
+
+      const nextButton =
+        document.getElementById(
+          "hero-next"
+        );
+
+
+      const allSlides =
+        [
+          ...track.querySelectorAll(
+            ".hero-slide"
+          )
+        ];
+
+
+      /*
+        Determine hero based on URL.
+      */
+
+      let activeGender =
+        "all";
+
+
+      if (
+        urlGender === "men"
+      ) {
+
+        activeGender = "men";
+
+      }
+
+      else if (
+        urlGender === "women"
+      ) {
+
+        activeGender = "women";
+
+      }
+
+
+      /*
+        Keep only selected hero.
+      */
+
+      allSlides.forEach(
+        slide => {
+
+          if (
+            slide.dataset.gender !==
+            activeGender
+          ) {
+
+            slide.remove();
+
+          }
+
+        }
+      );
+
+
+      /*
+        Get remaining slide.
+      */
+
+      const slides =
+        [
+          ...track.querySelectorAll(
+            ".hero-slide"
+          )
+        ];
+
+
+      let currentIndex = 0;
+
+      let timer = null;
+
+
+      /*
+        There is only one hero
+        for each page.
+
+        Therefore:
+
+        - no auto-slide
+        - no arrows
+        - no dots
+      */
+
+      if (slides.length <= 1) {
+
+        previousButton.style.display =
+          "none";
+
+        nextButton.style.display =
+          "none";
+
+        dots.style.display =
+          "none";
+
+        return;
+
+      }
+
+
+      /*
+        This part is kept for
+        future multiple-slide support.
+      */
+
+      slides.forEach(
+        (slide, index) => {
+
+          const dot =
+            document.createElement(
+              "button"
+            );
+
+          dot.className =
+            "carousel-dot" +
+            (
+              index === 0
+                ? " is-active"
+                : ""
+            );
+
+          dot.addEventListener(
+            "click",
+            () => goTo(index)
+          );
+
+          dots.appendChild(
+            dot
+          );
+
+        }
+      );
+
+
+      function render() {
+
+        track.style.transform =
+          `translateX(-${currentIndex * 100}%)`;
+
+
+        [
+          ...dots.children
+        ].forEach(
+          (dot, index) => {
+
+            dot.classList.toggle(
+              "is-active",
+              index === currentIndex
+            );
+
+          }
+        );
+
+      }
+
+
+      function goTo(index) {
+
+        currentIndex =
+          (
+            index + slides.length
+          ) %
+          slides.length;
+
+
+        render();
+
+        restart();
+
+      }
+
+
+      previousButton.addEventListener(
+        "click",
+        () => goTo(currentIndex - 1)
+      );
+
+
+      nextButton.addEventListener(
+        "click",
+        () => goTo(currentIndex + 1)
+      );
+
+
+      function restart() {
+
+        clearInterval(timer);
+
+        timer =
+          setInterval(
+            () => goTo(currentIndex + 1),
+            5000
+          );
+
+      }
+
+
+      render();
+
+      restart();
+
+    }
+
+
+    /* ------------------------------------------
+       START PAGE
+    ------------------------------------------ */
+
+    updatePageContent();
+
+    updateActiveNavigation();
+
+    loadCategories();
+
+    loadProducts(1);
+
+    setupHero();
+
+  </script>
+
+</body>
+</html>
+

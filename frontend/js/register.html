@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shirt & Co. — Create account</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+<header class="border-b card-hairline">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="index.html" class="font-display text-2xl tracking-tight">Shirt & Co.</a>
+    <div></div>
+  </div>
+</header>
+
+<main class="max-w-sm mx-auto px-6 py-16">
+  <h1 class="font-display text-3xl mb-2">Create your account</h1>
+  <p class="text-stone-500 mb-8 text-sm">Takes less than a minute.</p>
+  <form id="register-form" class="space-y-4">
+    <input required name="name" placeholder="Full name" class="field">
+    <input required type="email" name="email" placeholder="Email address" class="field">
+    <input required type="password" name="password" placeholder="Password (min. 6 characters)" class="field">
+    <button class="btn-primary w-full">Create account</button>
+    <p id="register-msg" class="text-sm"></p>
+  </form>
+  <p class="text-sm text-stone-500 mt-6">Already have an account? <a href="login.html" class="underline">Sign in</a>.</p>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+document.getElementById("register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const msg = document.getElementById("register-msg");
+  try {
+    const data = await apiFetch("/auth/register", {
+      method: "POST",
+      body: { name: fd.get("name"), email: fd.get("email"), password: fd.get("password") },
+    });
+    setToken(data.token);
+    setUser(data.user);
+    window.location.href = "index.html";
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.className = "text-sm text-red-600";
+  }
+});
+</script>
+</body>
+</html>

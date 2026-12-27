@@ -1,0 +1,76 @@
+/* Shirt & Co. — shared visual language across every page.
+   Loaded after Tailwind CDN, so these classes can rely on Tailwind's reset. */
+
+:root {
+  --ink: #20242b;
+  --linen: #ece7db;
+  --indigo: #3b4b6b;
+  --indigo-deep: #2a3650;
+  --gold: #c08a2e;
+  --moss: #6b7658;
+  --stone: #8a8371;
+}
+
+body {
+  background-color: var(--linen);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, .font-display {
+  font-family: "Fraunces", ui-serif, Georgia, serif;
+}
+
+.nav-link {
+  font-size: 0.925rem;
+  color: var(--ink);
+  padding: 0.25rem 0.5rem;
+  transition: color 0.15s ease;
+}
+.nav-link:hover { color: var(--indigo); }
+
+.btn-primary {
+  background-color: var(--ink);
+  color: var(--linen);
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: background-color 0.15s ease;
+}
+.btn-primary:hover { background-color: var(--indigo-deep); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.7rem 1.4rem;
+  font-size: 0.9rem;
+}
+.btn-secondary:hover { background-color: var(--ink); color: var(--linen); }
+
+.price-tag { color: var(--gold); font-weight: 600; }
+
+.field {
+  border: 1px solid #c9c3b3;
+  background: #fbfaf6;
+  padding: 0.65rem 0.85rem;
+  width: 100%;
+  font-size: 0.925rem;
+}
+.field:focus { outline: 2px solid var(--indigo); outline-offset: 1px; }
+
+.card-hairline { border: 1px solid #d8d2c2; }
+
+.badge-dot {
+  background-color: var(--indigo);
+  color: white;
+  font-size: 0.65rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 0 0.3rem;
+}

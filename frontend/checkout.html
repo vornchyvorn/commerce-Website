@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shirt & Co. — Checkout</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
+  rel="stylesheet"
+>
+
+<link rel="stylesheet" href="css/theme.css">
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+<header class="border-b card-hairline">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <a href="index.html" class="font-display text-2xl tracking-tight">
+      Shirt & Co.
+    </a>
+
+    <nav class="hidden md:flex items-center gap-6">
+      <a href="index.html?gender=men" class="nav-link">
+        Men
+      </a>
+
+      <a href="index.html?gender=women" class="nav-link">
+        Women
+      </a>
+
+      <a href="index.html" class="nav-link">
+        All Shirts
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-4">
+
+      <a href="cart.html" class="nav-link relative">
+        Cart
+
+        <span
+          id="cart-count"
+          class="badge-dot absolute -top-2 -right-3 hidden"
+        >
+          0
+        </span>
+      </a>
+
+      <div
+        id="nav-account"
+        class="flex items-center gap-3"
+      ></div>
+
+    </div>
+  </div>
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+<main class="max-w-5xl mx-auto px-6 py-12">
+
+  <h1 class="font-display text-3xl mb-8">
+    Checkout
+  </h1>
+
+  <div id="checkout-content">
+    <p class="text-stone-500">
+      Loading…
+    </p>
+  </div>
+
+</main>
+
+
+<!-- =========================
+     QR PAYMENT MODAL
+========================= -->
+<div
+  id="qr-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4"
+>
+
+  <div
+    class="bg-[var(--paper)] rounded-2xl w-full max-w-md p-6 shadow-2xl relative"
+  >
+
+    <!-- Close -->
+    <button
+      id="close-qr"
+      type="button"
+      class="absolute top-4 right-4 text-stone-500 hover:text-black text-xl"
+    >
+      ×
+    </button>
+
+
+    <!-- Title -->
+    <div class="text-center">
+
+      <p class="text-sm uppercase tracking-widest text-stone-500 mb-2">
+        Secure Payment
+      </p>
+
+      <h2 class="font-display text-2xl">
+        Scan to Pay
+      </h2>
+
+      <p class="text-sm text-stone-500 mt-2">
+        Scan this QR code using your bank app or Bakong-supported app.
+      </p>
+
+    </div>
+
+
+    <!-- QR -->
+    <div class="mt-6 flex justify-center">
+
+      <div
+        class="bg-white rounded-xl p-4 border card-hairline"
+      >
+
+        <img
+          src="/static/images/my-qr.jpg"
+          alt="Payment QR Code"
+          class="w-64 h-64 object-contain"
+        >
+
+      </div>
+
+    </div>
+
+
+    <!-- Amount -->
+    <div class="text-center mt-5">
+
+      <p class="text-sm text-stone-500">
+        Amount to pay
+      </p>
+
+      <p
+        id="qr-total"
+        class="font-display text-3xl mt-1"
+      >
+        $0.00
+      </p>
+
+    </div>
+
+
+    <!-- Notice -->
+    <div
+      class="mt-5 rounded-lg bg-stone-100 p-4 text-sm text-stone-600"
+    >
+      After completing the payment, click
+      <strong>I Have Paid</strong>
+      to place your order.
+    </div>
+
+
+    <!-- Buttons -->
+    <div class="grid grid-cols-2 gap-3 mt-6">
+
+      <button
+        id="close-qr-bottom"
+        type="button"
+        class="btn-secondary w-full"
+      >
+        Close
+      </button>
+
+      <button
+        id="confirm-payment"
+        type="button"
+        class="btn-primary w-full"
+      >
+        I Have Paid
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+
+<script>
+
+async function load() {
+
+  const el = document.getElementById("checkout-content");
+
+
+  /* =========================
+     CHECK LOGIN
+  ========================= */
+
+  if (!getToken()) {
+
+    el.innerHTML = `
+      <div class="py-10 text-center">
+
+        <p class="text-stone-500 mb-3">
+          Please sign in to check out.
+        </p>
+
+        <a
+          href="login.html?next=checkout.html"
+          class="underline"
+        >
+          Sign in
+        </a>
+
+      </div>
+    `;
+
+    return;
+  }
+
+
+  /* =========================
+     LOAD CART
+  ========================= */
+
+  let cart;
+
+  try {
+
+    cart = await apiFetch("/cart", {
+      auth: true
+    });
+
+  } catch (e) {
+
+    el.innerHTML = `
+      <p class="text-red-600">
+        ${e.message}
+      </p>
+    `;
+
+    return;
+  }
+
+
+  /* =========================
+     EMPTY CART
+  ========================= */
+
+  if (!cart.items.length) {
+
+    el.innerHTML = `
+      <div class="py-10 text-center">
+
+        <p class="text-stone-500 mb-3">
+          Your cart is empty.
+        </p>
+
+        <a
+          href="index.html"
+          class="underline"
+        >
+          Keep browsing
+        </a>
+
+      </div>
+    `;
+
+    return;
+  }
+
+
+  /* =========================
+     CHECKOUT UI
+  ========================= */
+
+  el.innerHTML = `
+
+    <div class="grid lg:grid-cols-2 gap-12">
+
+
+      <!-- =====================
+           LEFT
+      ====================== -->
+
+      <div>
+
+        <form
+          id="checkout-form"
+          class="space-y-6"
+        >
+
+
+          <!-- SHIPPING -->
+
+          <section>
+
+            <h2 class="font-display text-xl mb-4">
+              Shipping address
+            </h2>
+
+            <div class="space-y-4">
+
+              <input
+                required
+                name="full_name"
+                placeholder="Full name"
+                class="field w-full"
+              >
+
+              <input
+                required
+                name="line1"
+                placeholder="Address line 1"
+                class="field w-full"
+              >
+
+              <input
+                name="line2"
+                placeholder="Address line 2 (optional)"
+                class="field w-full"
+              >
+
+              <div class="grid grid-cols-2 gap-4">
+
+                <input
+                  required
+                  name="city"
+                  placeholder="City / Province"
+                  class="field"
+                >
+
+                <input
+                  required
+                  name="postal_code"
+                  placeholder="Postal code"
+                  class="field"
+                >
+
+              </div>
+
+              <input
+                required
+                name="country"
+                placeholder="Country"
+                value="Cambodia"
+                class="field w-full"
+              >
+
+              <input
+                required
+                name="phone"
+                placeholder="Phone number"
+                class="field w-full"
+              >
+
+            </div>
+
+          </section>
+
+
+          <!-- PAYMENT METHOD -->
+
+          <section>
+
+            <h2 class="font-display text-xl mb-4">
+              Payment method
+            </h2>
+
+
+            <div class="space-y-3">
+
+
+              <!-- KHQR -->
+
+              <label
+                class="payment-option flex items-center gap-4 p-4 border rounded-lg cursor-pointer"
+              >
+
+                <input
+                  type="radio"
+                  name="payment_method"
+                  value="khqr"
+                  checked
+                  class="accent-[var(--indigo)]"
+                >
+
+                <div class="flex-1">
+
+                  <p class="font-medium">
+                    KHQR
+                  </p>
+
+                  <p class="text-sm text-stone-500">
+                    Scan our QR code and pay securely
+                  </p>
+
+                </div>
+
+                <span class="text-sm font-medium">
+                  QR
+                </span>
+
+              </label>
+
+
+              <!-- CASH ON DELIVERY -->
+
+              <label
+                class="payment-option flex items-center gap-4 p-4 border rounded-lg cursor-pointer"
+              >
+
+                <input
+                  type="radio"
+                  name="payment_method"
+                  value="cod"
+                  class="accent-[var(--indigo)]"
+                >
+
+                <div class="flex-1">
+
+                  <p class="font-medium">
+                    Cash on Delivery
+                  </p>
+
+                  <p class="text-sm text-stone-500">
+                    Pay when you receive your order
+                  </p>
+
+                </div>
+
+                <span class="text-sm font-medium">
+                  COD
+                </span>
+
+              </label>
+
+            </div>
+
+          </section>
+
+
+          <!-- MESSAGE -->
+
+          <div
+            id="checkout-msg"
+            class="text-sm"
+          ></div>
+
+
+          <!-- PLACE / PAY BUTTON -->
+
+          <button
+            id="place-order-btn"
+            type="submit"
+            class="btn-primary w-full"
+          >
+            Pay Now
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- =====================
+           RIGHT
+      ====================== -->
+
+      <div>
+
+        <div
+          class="border card-hairline rounded-xl p-6"
+        >
+
+          <h2 class="font-display text-xl mb-5">
+            Order summary
+          </h2>
+
+
+          <!-- PRODUCTS -->
+
+          <div class="space-y-4 mb-5">
+
+            ${cart.items.map(i => `
+
+              <div class="flex justify-between gap-4 text-sm">
+
+                <div>
+
+                  <p class="font-medium">
+                    ${i.name}
+                  </p>
+
+                  <p class="text-stone-500">
+                    Size: ${i.size} · Color: ${i.color}
+                  </p>
+
+                  <p class="text-stone-500">
+                    Quantity: ${i.qty}
+                  </p>
+
+                </div>
+
+                <span class="font-medium whitespace-nowrap">
+                  $${(i.price * i.qty).toFixed(2)}
+                </span>
+
+              </div>
+
+            `).join("")}
+
+          </div>
+
+
+          <!-- TOTAL -->
+
+          <div class="border-t card-hairline pt-4 space-y-3">
+
+            <div class="flex justify-between text-sm">
+
+              <span class="text-stone-500">
+                Subtotal
+              </span>
+
+              <span>
+                $${cart.subtotal.toFixed(2)}
+              </span>
+
+            </div>
+
+
+            <div class="flex justify-between text-sm">
+
+              <span class="text-stone-500">
+                Shipping
+              </span>
+
+              <span>
+                $0.00
+              </span>
+
+            </div>
+
+
+            <div
+              class="flex justify-between pt-3 border-t card-hairline font-medium"
+            >
+
+              <span>
+                Total
+              </span>
+
+              <span class="price-tag">
+                $${cart.subtotal.toFixed(2)}
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  /* =========================
+     ELEMENTS
+  ========================= */
+
+  const form =
+    document.getElementById("checkout-form");
+
+  const button =
+    document.getElementById("place-order-btn");
+
+  const msg =
+    document.getElementById("checkout-msg");
+
+  const qrModal =
+    document.getElementById("qr-modal");
+
+  const qrTotal =
+    document.getElementById("qr-total");
+
+  const closeQr =
+    document.getElementById("close-qr");
+
+  const closeQrBottom =
+    document.getElementById("close-qr-bottom");
+
+  const confirmPayment =
+    document.getElementById("confirm-payment");
+
+
+  /* =========================
+     SHOW QR MODAL
+  ========================= */
+
+  function showQR() {
+
+    qrTotal.textContent =
+      `$${cart.subtotal.toFixed(2)}`;
+
+    qrModal.classList.remove("hidden");
+    qrModal.classList.add("flex");
+
+  }
+
+
+  /* =========================
+     CLOSE QR
+  ========================= */
+
+  function hideQR() {
+
+    qrModal.classList.add("hidden");
+    qrModal.classList.remove("flex");
+
+  }
+
+
+  closeQr.addEventListener(
+    "click",
+    hideQR
+  );
+
+  closeQrBottom.addEventListener(
+    "click",
+    hideQR
+  );
+
+
+  /* =========================
+     FORM SUBMIT
+  ========================= */
+
+  form.addEventListener(
+    "submit",
+    async (e) => {
+
+      e.preventDefault();
+
+
+      const fd =
+        new FormData(e.target);
+
+
+      const shipping_address = {
+
+        full_name:
+          fd.get("full_name"),
+
+        line1:
+          fd.get("line1"),
+
+        line2:
+          fd.get("line2"),
+
+        city:
+          fd.get("city"),
+
+        postal_code:
+          fd.get("postal_code"),
+
+        country:
+          fd.get("country"),
+
+        phone:
+          fd.get("phone")
+
+      };
+
+
+      const payment_method =
+        fd.get("payment_method");
+
+
+      /* =========================
+         KHQR
+      ========================= */
+
+      if (
+        payment_method === "khqr"
+      ) {
+
+        /* 
+           First show QR.
+           Order will be created after
+           user confirms payment.
+        */
+
+        showQR();
+
+        return;
+      }
+
+
+      /* =========================
+         COD
+      ========================= */
+
+      if (
+        payment_method === "cod"
+      ) {
+
+        await createOrder(
+          shipping_address,
+          payment_method
+        );
+
+      }
+
+    }
+  );
+
+
+  /* =========================
+     CONFIRM PAYMENT
+  ========================= */
+
+  confirmPayment.addEventListener(
+    "click",
+    async () => {
+
+      const fd =
+        new FormData(form);
+
+
+      const shipping_address = {
+
+        full_name:
+          fd.get("full_name"),
+
+        line1:
+          fd.get("line1"),
+
+        line2:
+          fd.get("line2"),
+
+        city:
+          fd.get("city"),
+
+        postal_code:
+          fd.get("postal_code"),
+
+        country:
+          fd.get("country"),
+
+        phone:
+          fd.get("phone")
+
+      };
+
+
+      hideQR();
+
+
+      await createOrder(
+        shipping_address,
+        "khqr"
+      );
+
+    }
+  );
+
+
+  /* =========================
+     CREATE ORDER
+  ========================= */
+
+  async function createOrder(
+    shipping_address,
+    payment_method
+  ) {
+
+    button.disabled = true;
+
+    confirmPayment.disabled = true;
+
+    button.textContent =
+      "Processing...";
+
+    msg.textContent = "";
+
+
+    try {
+
+      const order =
+        await apiFetch(
+          "/orders/checkout",
+          {
+            method: "POST",
+
+            auth: true,
+
+            body: {
+
+              shipping_address,
+
+              payment_method
+
+            }
+
+          }
+        );
+
+
+      /* =========================
+         SUCCESS
+      ========================= */
+
+      window.location.href =
+        `orders.html?placed=${order._id}`;
+
+
+    } catch (err) {
+
+      msg.textContent =
+        err.message;
+
+      msg.className =
+        "text-sm text-red-600";
+
+
+      button.disabled = false;
+
+      confirmPayment.disabled = false;
+
+      button.textContent =
+        "Pay Now";
+
+    }
+
+  }
+
+}
+
+
+load();
+
+</script>
+
+</body>
+</html>

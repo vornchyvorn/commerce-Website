@@ -1,0 +1,2518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Shirt & Co. — Admin</title>
+
+
+  <!-- Tailwind -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <!-- Google Fonts -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- ==========================================
+       ADMIN STYLE
+  =========================================== -->
+
+  <style>
+
+    :root {
+
+      --ink: #1c1f26;
+
+      --linen: #f4ede0;
+
+      --paper: #fbf8f1;
+
+      --stone: #8a8371;
+
+      --hairline: #ddd4bf;
+
+      --indigo: #2f4faf;
+
+      --indigo-deep: #1f3480;
+
+      --gold: #e0a02a;
+
+      --gold-deep: #b87c14;
+
+      --rust: #e05a2b;
+
+      --coral: #f2694f;
+
+      --teal: #1f8f7a;
+
+      --berry: #c23566;
+
+      --moss: #6f8c3f;
+
+      --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+      --fast: 0.15s;
+
+      --lift-shadow:
+        0 6px 16px -6px rgba(28, 31, 38, 0.28);
+    }
+
+
+    /* ==========================================
+       BASE
+    =========================================== */
+
+    * {
+      box-sizing: border-box;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+
+      margin: 0;
+
+      background-color: var(--linen);
+
+      color: var(--ink);
+
+      font-family:
+        "Inter",
+        ui-sans-serif,
+        system-ui,
+        sans-serif;
+    }
+
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+
+      font-family:
+        "Fraunces",
+        ui-serif,
+        Georgia,
+        serif;
+    }
+
+
+    *:focus-visible {
+
+      outline: 2px solid var(--indigo);
+
+      outline-offset: 2px;
+    }
+
+
+    /* ==========================================
+       HEADER
+    =========================================== */
+
+    .site-header {
+
+      background-color: var(--linen);
+
+      border-bottom:
+        1px solid var(--hairline);
+    }
+
+
+    .logo {
+
+      color: var(--ink);
+
+      text-decoration: none;
+
+      transition:
+        color var(--fast) var(--ease);
+    }
+
+
+    .logo:hover {
+
+      color: var(--indigo);
+    }
+
+
+    .nav-link {
+
+      position: relative;
+
+      font-size: 0.925rem;
+
+      color: var(--ink);
+
+      padding: 0.25rem 0.5rem;
+
+      text-decoration: none;
+
+      transition:
+        color var(--fast) var(--ease);
+    }
+
+
+    .nav-link::after {
+
+      content: "";
+
+      position: absolute;
+
+      left: 0.5rem;
+
+      right: 0.5rem;
+
+      bottom: 0.05rem;
+
+      height: 1px;
+
+      background: var(--indigo);
+
+      transform: scaleX(0);
+
+      transform-origin: left;
+
+      transition:
+        transform var(--fast) var(--ease);
+    }
+
+
+    .nav-link:hover {
+
+      color: var(--indigo);
+    }
+
+
+    .nav-link:hover::after {
+
+      transform: scaleX(1);
+    }
+
+
+    /* ==========================================
+       ADMIN BADGE
+    =========================================== */
+
+    .admin-badge {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 0.4rem;
+
+      padding: 0.35rem 0.7rem;
+
+      background:
+        color-mix(
+          in srgb,
+          var(--indigo) 10%,
+          var(--paper)
+        );
+
+      color: var(--indigo);
+
+      border:
+        1px solid
+        color-mix(
+          in srgb,
+          var(--indigo) 25%,
+          var(--hairline)
+        );
+
+      font-size: 0.75rem;
+
+      font-weight: 600;
+
+      border-radius: 999px;
+    }
+
+
+    .admin-dot {
+
+      width: 0.4rem;
+
+      height: 0.4rem;
+
+      background: var(--indigo);
+
+      border-radius: 999px;
+    }
+
+
+    /* ==========================================
+       CARD
+    =========================================== */
+
+    .card {
+
+      background-color: var(--paper);
+
+      border:
+        1px solid
+        var(--hairline);
+
+      transition:
+        border-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+
+    .card:hover {
+
+      border-color: var(--stone);
+
+      box-shadow: var(--lift-shadow);
+    }
+
+
+    /* ==========================================
+       FORM
+    =========================================== */
+
+    .field {
+
+      width: 100%;
+
+      border:
+        1px solid
+        #c9c3b3;
+
+      background:
+        var(--paper);
+
+      color:
+        var(--ink);
+
+      padding:
+        0.7rem 0.85rem;
+
+      font-size:
+        0.925rem;
+
+      transition:
+        border-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+
+    .field:hover {
+
+      border-color:
+        var(--stone);
+    }
+
+
+    .field:focus {
+
+      outline: none;
+
+      border-color:
+        var(--indigo);
+
+      box-shadow:
+        0 0 0 3px
+        color-mix(
+          in srgb,
+          var(--indigo) 18%,
+          transparent
+        );
+    }
+
+
+    textarea.field {
+
+      resize:
+        vertical;
+    }
+
+
+    /* ==========================================
+       BUTTON
+    =========================================== */
+
+    .btn-primary {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background:
+        var(--ink);
+
+      color:
+        var(--linen);
+
+      padding:
+        0.75rem 1.5rem;
+
+      border: none;
+
+      font-size:
+        0.9rem;
+
+      cursor: pointer;
+
+      transition:
+        background-color var(--fast) var(--ease),
+        transform var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+
+    .btn-primary:hover {
+
+      background:
+        var(--indigo-deep);
+
+      transform:
+        translateY(-1px);
+
+      box-shadow:
+        var(--lift-shadow);
+    }
+
+
+    .btn-secondary {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      background:
+        transparent;
+
+      color:
+        var(--ink);
+
+      border:
+        1px solid
+        var(--ink);
+
+      padding:
+        0.7rem 1.4rem;
+
+      font-size:
+        0.9rem;
+
+      cursor: pointer;
+
+      transition:
+        background-color var(--fast) var(--ease),
+        color var(--fast) var(--ease),
+        transform var(--fast) var(--ease);
+    }
+
+
+    .btn-secondary:hover {
+
+      background:
+        var(--ink);
+
+      color:
+        var(--linen);
+
+      transform:
+        translateY(-1px);
+    }
+
+
+    /* ==========================================
+       ADMIN STAT CARDS
+    =========================================== */
+
+    .stat-card {
+
+      background:
+        var(--paper);
+
+      border:
+        1px solid
+        var(--hairline);
+
+      padding:
+        1.25rem;
+
+      transition:
+        transform var(--fast) var(--ease),
+        border-color var(--fast) var(--ease),
+        box-shadow var(--fast) var(--ease);
+    }
+
+
+    .stat-card:hover {
+
+      transform:
+        translateY(-2px);
+
+      border-color:
+        var(--stone);
+
+      box-shadow:
+        var(--lift-shadow);
+    }
+
+
+    .stat-label {
+
+      font-size:
+        0.75rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        0.08em;
+
+      color:
+        var(--stone);
+    }
+
+
+    .stat-number {
+
+      font-family:
+        "Fraunces",
+        Georgia,
+        serif;
+
+      font-size:
+        1.9rem;
+
+      margin-top:
+        0.35rem;
+    }
+
+
+    /* ==========================================
+       SECTION TITLE
+    =========================================== */
+
+    .section-label {
+
+      color:
+        var(--stone);
+
+      font-size:
+        0.75rem;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        0.08em;
+
+      margin-bottom:
+        0.25rem;
+    }
+
+
+    /* ==========================================
+       TABLE
+    =========================================== */
+
+    .admin-table-wrapper {
+
+      overflow-x:
+        auto;
+
+      border:
+        1px solid
+        var(--hairline);
+
+      background:
+        var(--paper);
+    }
+
+
+    .admin-table {
+
+      width:
+        100%;
+
+      border-collapse:
+        collapse;
+
+      text-align:
+        left;
+
+      min-width:
+        850px;
+    }
+
+
+    .admin-table thead {
+
+      background:
+        rgba(221, 212, 191, 0.28);
+    }
+
+
+    .admin-table th {
+
+      padding:
+        0.85rem 1rem;
+
+      border-bottom:
+        1px solid
+        var(--hairline);
+
+      color:
+        var(--stone);
+
+      font-size:
+        0.72rem;
+
+      font-weight:
+        600;
+
+      text-transform:
+        uppercase;
+
+      letter-spacing:
+        0.05em;
+    }
+
+
+    .admin-table td {
+
+      padding:
+        0.9rem 1rem;
+
+      border-bottom:
+        1px solid
+        var(--hairline);
+
+      font-size:
+        0.875rem;
+    }
+
+
+    .admin-table tbody tr {
+
+      transition:
+        background-color var(--fast) var(--ease);
+    }
+
+
+    .admin-table tbody tr:hover {
+
+      background:
+        rgba(244, 237, 224, 0.65);
+    }
+
+
+    .admin-table tbody tr:last-child td {
+
+      border-bottom:
+        none;
+    }
+
+
+    /* ==========================================
+       PRODUCT IMAGE
+    =========================================== */
+
+    .admin-product-image {
+
+      width:
+        3.5rem;
+
+      height:
+        4.25rem;
+
+      object-fit:
+        cover;
+
+      background:
+        #eee8dc;
+
+      border:
+        1px solid
+        var(--hairline);
+    }
+
+
+    /* ==========================================
+       ACTIONS
+    =========================================== */
+
+    .edit-btn {
+
+      color:
+        var(--indigo);
+
+      font-size:
+        0.85rem;
+
+      cursor:
+        pointer;
+
+      transition:
+        color var(--fast) var(--ease);
+    }
+
+
+    .edit-btn:hover {
+
+      color:
+        var(--indigo-deep);
+
+      text-decoration:
+        underline;
+    }
+
+
+    .delete-btn {
+
+      color:
+        #dc2626;
+
+      font-size:
+        0.85rem;
+
+      cursor:
+        pointer;
+    }
+
+
+    .delete-btn:hover {
+
+      color:
+        #991b1b;
+
+      text-decoration:
+        underline;
+    }
+
+
+    /* ==========================================
+       STATUS
+    =========================================== */
+
+    .status-select {
+
+      border:
+        1px solid
+        #c9c3b3;
+
+      background:
+        var(--paper);
+
+      padding:
+        0.5rem 0.65rem;
+
+      font-size:
+        0.8rem;
+
+      color:
+        var(--ink);
+
+      cursor:
+        pointer;
+    }
+
+
+    .status-select:focus {
+
+      outline:
+        none;
+
+      border-color:
+        var(--indigo);
+    }
+
+
+    /* ==========================================
+       MESSAGE
+    =========================================== */
+
+    .message {
+
+      min-height:
+        1.25rem;
+    }
+
+
+    /* ==========================================
+       EMPTY
+    =========================================== */
+
+    .empty-state {
+
+      text-align:
+        center;
+
+      padding:
+        3rem 1rem;
+
+      color:
+        var(--stone);
+    }
+
+
+    /* ==========================================
+       MOBILE
+    =========================================== */
+
+    @media (max-width: 768px) {
+
+      .admin-table {
+
+        min-width:
+          800px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- ==========================================
+       HEADER
+  =========================================== -->
+
+  <header class="site-header">
+
+    <div
+      class="
+        max-w-6xl
+        mx-auto
+        px-6
+        py-4
+        flex
+        items-center
+        justify-between
+      "
+    >
+
+      <!-- Logo -->
+
+      <a
+        href="index.html"
+        class="
+          logo
+          font-display
+          text-2xl
+          tracking-tight
+        "
+      >
+        Shirt & Co.
+      </a>
+
+
+      <!-- Navigation -->
+
+      <nav class="hidden md:flex items-center gap-6">
+
+        <a
+          href="index.html"
+          class="nav-link"
+        >
+          Storefront
+        </a>
+
+      </nav>
+
+
+      <!-- Account -->
+
+      <div
+        id="nav-account"
+        class="flex items-center gap-3"
+      ></div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ==========================================
+       MAIN
+  =========================================== -->
+
+  <main
+    id="admin-root"
+    class="
+      max-w-6xl
+      mx-auto
+      px-6
+      py-10
+    "
+  >
+
+    <p class="text-stone-500">
+      Checking access…
+    </p>
+
+  </main>
+
+
+  <!-- ==========================================
+       API
+  =========================================== -->
+
+  <script src="js/api.js"></script>
+
+  <script src="js/nav.js"></script>
+
+
+  <!-- ==========================================
+       ADMIN JAVASCRIPT
+  =========================================== -->
+
+  <script>
+
+    /* ==========================================
+       VARIABLES
+    ========================================== */
+
+    const root =
+      document.getElementById(
+        "admin-root"
+      );
+
+    let productsById = {};
+
+    let editingId = null;
+
+
+    /* ==========================================
+       ADMIN GUARD
+    ========================================== */
+
+    async function guardAdmin() {
+
+      const user =
+        getUser();
+
+
+      if (
+        !getToken() ||
+        !user ||
+        user.role !== "admin"
+      ) {
+
+        root.innerHTML = `
+
+          <div
+            class="
+              card
+              max-w-xl
+              mx-auto
+              p-10
+              text-center
+            "
+          >
+
+            <p class="section-label">
+              Restricted area
+            </p>
+
+            <h1
+              class="
+                font-display
+                text-3xl
+                mb-4
+              "
+            >
+              Admin Access Required
+            </h1>
+
+            <p
+              class="
+                text-stone-500
+                mb-7
+              "
+            >
+              This page is for admins only.
+              Please sign in with an admin account.
+            </p>
+
+            <a
+              href="login.html"
+              class="btn-primary"
+            >
+              Sign in
+            </a>
+
+          </div>
+
+        `;
+
+        return false;
+      }
+
+
+      return true;
+
+    }
+
+
+    /* ==========================================
+       PRODUCT ROW
+    ========================================== */
+
+    function productRow(product) {
+
+      return `
+
+        <tr
+          data-id="${product._id}"
+        >
+
+          <td>
+
+            <img
+              src="${product.image_url}"
+              alt="${product.name}"
+              class="admin-product-image"
+              onerror="
+                this.style.opacity='0.3';
+              "
+            >
+
+          </td>
+
+
+          <td>
+
+            <p class="font-medium">
+              ${product.name}
+            </p>
+
+          </td>
+
+
+          <td class="capitalize">
+
+            ${product.gender}
+
+          </td>
+
+
+          <td class="capitalize">
+
+            ${product.category}
+
+          </td>
+
+
+          <td>
+
+            <span
+              style="
+                color: var(--gold);
+                font-weight: 600;
+              "
+            >
+              $${Number(
+                product.price
+              ).toFixed(2)}
+            </span>
+
+          </td>
+
+
+          <td>
+
+            ${product.stock}
+
+          </td>
+
+
+          <td>
+
+            <div
+              class="
+                flex
+                items-center
+                justify-end
+                gap-4
+              "
+            >
+
+              <button
+                class="
+                  edit-btn
+                  edit-product
+                "
+              >
+                Edit
+              </button>
+
+
+              <button
+                class="
+                  delete-btn
+                  delete-product
+                "
+              >
+                Delete
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      `;
+
+    }
+
+
+    /* ==========================================
+       LOAD PRODUCTS
+    ========================================== */
+
+    async function loadProducts() {
+
+      try {
+
+        const data =
+          await apiFetch(
+            "/products?limit=100&sort=newest"
+          );
+
+
+        productsById =
+          Object.fromEntries(
+            data.items.map(
+              product => [
+                product._id,
+                product
+              ]
+            )
+          );
+
+
+        const tableBody =
+          document.getElementById(
+            "product-table-body"
+          );
+
+
+        if (
+          !data.items ||
+          data.items.length === 0
+        ) {
+
+          tableBody.innerHTML = `
+
+            <tr>
+
+              <td
+                colspan="7"
+                class="empty-state"
+              >
+                No products found.
+              </td>
+
+            </tr>
+
+          `;
+
+        } else {
+
+          tableBody.innerHTML =
+            data.items
+              .map(productRow)
+              .join("");
+
+        }
+
+
+        /* DELETE */
+
+        document
+          .querySelectorAll(
+            ".delete-product"
+          )
+          .forEach(button => {
+
+            button.addEventListener(
+              "click",
+              async event => {
+
+                const row =
+                  event.target.closest(
+                    "tr"
+                  );
+
+
+                const id =
+                  row.dataset.id;
+
+
+                const product =
+                  productsById[id];
+
+
+                const name =
+                  product
+                    ? product.name
+                    : "this product";
+
+
+                if (
+                  !confirm(
+                    `Delete "${name}"?`
+                  )
+                ) {
+
+                  return;
+
+                }
+
+
+                try {
+
+                  await apiFetch(
+                    `/products/${id}`,
+                    {
+                      method: "DELETE",
+                      auth: true
+                    }
+                  );
+
+
+                  if (
+                    editingId === id
+                  ) {
+
+                    exitEditMode();
+
+                  }
+
+
+                  await loadProducts();
+
+                }
+
+                catch (error) {
+
+                  alert(
+                    error.message ||
+                    "Could not delete product."
+                  );
+
+                }
+
+              }
+            );
+
+          });
+
+
+        /* EDIT */
+
+        document
+          .querySelectorAll(
+            ".edit-product"
+          )
+          .forEach(button => {
+
+            button.addEventListener(
+              "click",
+              event => {
+
+                const row =
+                  event.target.closest(
+                    "tr"
+                  );
+
+
+                const id =
+                  row.dataset.id;
+
+
+                const product =
+                  productsById[id];
+
+
+                if (product) {
+
+                  startEdit(product);
+
+                }
+
+              }
+            );
+
+          });
+
+      }
+
+      catch (error) {
+
+        console.error(
+          error
+        );
+
+
+        document.getElementById(
+          "product-table-body"
+        ).innerHTML = `
+
+          <tr>
+
+            <td
+              colspan="7"
+              class="
+                py-10
+                text-center
+                text-red-600
+              "
+            >
+              Could not load products.
+              Please check the backend.
+            </td>
+
+          </tr>
+
+        `;
+
+      }
+
+    }
+
+
+    /* ==========================================
+       START EDIT
+    ========================================== */
+
+    function startEdit(product) {
+
+      editingId =
+        product._id;
+
+
+      const form =
+        document.getElementById(
+          "product-form"
+        );
+
+
+      form.name.value =
+        product.name || "";
+
+
+      form.gender.value =
+        product.gender || "men";
+
+
+      form.category.value =
+        product.category || "";
+
+
+      form.price.value =
+        product.price ?? "";
+
+
+      form.stock.value =
+        product.stock ?? "";
+
+
+      form.sizes.value =
+        (product.sizes || [])
+          .join(", ");
+
+
+      form.colors.value =
+        (product.colors || [])
+          .join(", ");
+
+
+      form.image_url.value =
+        product.image_url || "";
+
+
+      form.description.value =
+        product.description || "";
+
+
+      document.getElementById(
+        "form-title"
+      ).textContent =
+        `Edit "${product.name}"`;
+
+
+      document.getElementById(
+        "submit-btn"
+      ).textContent =
+        "Save changes";
+
+
+      document.getElementById(
+        "cancel-edit-btn"
+      ).classList.remove(
+        "hidden"
+      );
+
+
+      document.getElementById(
+        "product-msg"
+      ).textContent = "";
+
+
+      form.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    }
+
+
+    /* ==========================================
+       EXIT EDIT
+    ========================================== */
+
+    function exitEditMode() {
+
+      editingId = null;
+
+
+      const form =
+        document.getElementById(
+          "product-form"
+        );
+
+
+      form.reset();
+
+
+      document.getElementById(
+        "form-title"
+      ).textContent =
+        "Add a new shirt";
+
+
+      document.getElementById(
+        "submit-btn"
+      ).textContent =
+        "Add product";
+
+
+      document.getElementById(
+        "cancel-edit-btn"
+      ).classList.add(
+        "hidden"
+      );
+
+
+      document.getElementById(
+        "product-msg"
+      ).textContent = "";
+
+    }
+
+
+    /* ==========================================
+       ORDER STATUS
+    ========================================== */
+
+    const ORDER_STATUSES = [
+      "pending",
+      "paid",
+      "shipped",
+      "delivered",
+      "cancelled"
+    ];
+
+
+    /* ==========================================
+       ORDER ROW
+    ========================================== */
+
+    function orderRow(order) {
+
+      const date =
+        new Date(
+          order.created_at
+        ).toLocaleDateString();
+
+
+      const options =
+        ORDER_STATUSES
+          .map(
+            status => `
+
+              <option
+                value="${status}"
+                ${
+                  status === order.status
+                    ? "selected"
+                    : ""
+                }
+              >
+                ${status}
+              </option>
+
+            `
+          )
+          .join("");
+
+
+      return `
+
+        <tr
+          data-id="${order._id}"
+        >
+
+          <td>
+
+            <span
+              class="
+                font-medium
+                tracking-wide
+              "
+            >
+              #${order._id
+                .slice(-6)
+                .toUpperCase()}
+            </span>
+
+          </td>
+
+
+          <td>
+
+            ${date}
+
+          </td>
+
+
+          <td>
+
+            ${
+              order.shipping_address
+                ?.full_name
+              || "—"
+            }
+
+          </td>
+
+
+          <td>
+
+            <span
+              style="
+                color: var(--gold);
+                font-weight: 600;
+              "
+            >
+              $${Number(
+                order.total
+              ).toFixed(2)}
+            </span>
+
+          </td>
+
+
+          <td>
+
+            <select
+              class="status-select"
+            >
+
+              ${options}
+
+            </select>
+
+          </td>
+
+        </tr>
+
+      `;
+
+    }
+
+
+    /* ==========================================
+       LOAD ORDERS
+    ========================================== */
+
+    async function loadOrders() {
+
+      try {
+
+        const orders =
+          await apiFetch(
+            "/orders/admin/all",
+            {
+              auth: true
+            }
+          );
+
+
+        const tableBody =
+          document.getElementById(
+            "order-table-body"
+          );
+
+
+        if (
+          !orders ||
+          orders.length === 0
+        ) {
+
+          tableBody.innerHTML = `
+
+            <tr>
+
+              <td
+                colspan="5"
+                class="empty-state"
+              >
+                No orders found.
+              </td>
+
+            </tr>
+
+          `;
+
+          return;
+
+        }
+
+
+        tableBody.innerHTML =
+          orders
+            .map(orderRow)
+            .join("");
+
+
+        document
+          .querySelectorAll(
+            ".status-select"
+          )
+          .forEach(select => {
+
+            select.addEventListener(
+              "change",
+              async event => {
+
+                const row =
+                  event.target.closest(
+                    "tr"
+                  );
+
+
+                const id =
+                  row.dataset.id;
+
+
+                try {
+
+                  await apiFetch(
+                    `/orders/admin/${id}/status`,
+                    {
+                      method: "PUT",
+                      auth: true,
+                      body: {
+                        status:
+                          event.target.value
+                      }
+                    }
+                  );
+
+                }
+
+                catch (error) {
+
+                  alert(
+                    error.message ||
+                    "Could not update order status."
+                  );
+
+                }
+
+              }
+            );
+
+          });
+
+      }
+
+      catch (error) {
+
+        console.error(
+          error
+        );
+
+
+        document.getElementById(
+          "order-table-body"
+        ).innerHTML = `
+
+          <tr>
+
+            <td
+              colspan="5"
+              class="
+                py-10
+                text-center
+                text-red-600
+              "
+            >
+              Could not load orders.
+              Please check the backend.
+            </td>
+
+          </tr>
+
+        `;
+
+      }
+
+    }
+
+
+    /* ==========================================
+       DASHBOARD
+    ========================================== */
+
+    async function init() {
+
+      if (
+        !(await guardAdmin())
+      ) {
+
+        return;
+
+      }
+
+
+      root.innerHTML = `
+
+        <!-- ======================================
+             PAGE HEADER
+        ======================================= -->
+
+        <section class="mb-10">
+
+          <p class="section-label">
+            Store Management
+          </p>
+
+          <div
+            class="
+              flex
+              items-end
+              justify-between
+              gap-4
+              flex-wrap
+            "
+          >
+
+            <div>
+
+              <h1
+                class="
+                  font-display
+                  text-4xl
+                "
+              >
+                Admin Dashboard
+              </h1>
+
+              <p
+                class="
+                  text-stone-500
+                  mt-2
+                "
+              >
+                Manage your shirts and customer orders.
+              </p>
+
+            </div>
+
+
+            <span class="admin-badge">
+
+              <span class="admin-dot"></span>
+
+              Administrator
+
+            </span>
+
+          </div>
+
+        </section>
+
+
+        <!-- ======================================
+             QUICK INFO
+        ======================================= -->
+
+        <section
+          class="
+            grid
+            sm:grid-cols-3
+            gap-4
+            mb-12
+          "
+        >
+
+          <div class="stat-card">
+
+            <p class="stat-label">
+              Catalog
+            </p>
+
+            <p
+              id="product-stat"
+              class="stat-number"
+            >
+              —
+            </p>
+
+            <p
+              class="
+                text-sm
+                text-stone-500
+                mt-1
+              "
+            >
+              Products
+            </p>
+
+          </div>
+
+
+          <div class="stat-card">
+
+            <p class="stat-label">
+              Orders
+            </p>
+
+            <p
+              id="order-stat"
+              class="stat-number"
+            >
+              —
+            </p>
+
+            <p
+              class="
+                text-sm
+                text-stone-500
+                mt-1
+              "
+            >
+              Customer orders
+            </p>
+
+          </div>
+
+
+          <div class="stat-card">
+
+            <p class="stat-label">
+              Store
+            </p>
+
+            <p
+              class="stat-number"
+              style="
+                color: var(--teal);
+              "
+            >
+              Live
+            </p>
+
+            <p
+              class="
+                text-sm
+                text-stone-500
+                mt-1
+              "
+            >
+              Shirt & Co.
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- ======================================
+             PRODUCT FORM
+        ======================================= -->
+
+        <section class="mb-16">
+
+          <div
+            class="
+              border-t
+              card-hairline
+              pt-7
+              mb-6
+            "
+          >
+
+            <p class="section-label">
+              Product Management
+            </p>
+
+            <h2
+              id="form-title"
+              class="
+                font-display
+                text-2xl
+              "
+            >
+              Add a new shirt
+            </h2>
+
+          </div>
+
+
+          <div class="card p-6 md:p-8">
+
+            <form
+              id="product-form"
+              class="
+                grid
+                md:grid-cols-3
+                gap-4
+              "
+            >
+
+              <input
+                required
+                name="name"
+                placeholder="Product name"
+                class="field"
+              >
+
+
+              <select
+                required
+                name="gender"
+                class="field"
+              >
+
+                <option value="men">
+                  Men
+                </option>
+
+                <option value="women">
+                  Women
+                </option>
+
+                <option value="unisex">
+                  Unisex
+                </option>
+
+              </select>
+
+
+              <input
+                required
+                name="category"
+                placeholder="Category (e.g. casual, formal)"
+                class="field"
+              >
+
+
+              <input
+                required
+                type="number"
+                step="0.01"
+                min="0"
+                name="price"
+                placeholder="Price"
+                class="field"
+              >
+
+
+              <input
+                required
+                type="number"
+                min="0"
+                name="stock"
+                placeholder="Stock"
+                class="field"
+              >
+
+
+              <input
+                required
+                name="sizes"
+                placeholder="Sizes (S,M,L)"
+                class="field"
+              >
+
+
+              <input
+                required
+                name="colors"
+                placeholder="Colors (Black, White)"
+                class="field"
+              >
+
+
+              <input
+                required
+                type="url"
+                name="image_url"
+                placeholder="Image URL (https://...)"
+                class="
+                  field
+                  md:col-span-2
+                "
+              >
+
+
+              <textarea
+                name="description"
+                placeholder="Description"
+                rows="3"
+                class="
+                  field
+                  md:col-span-3
+                "
+              ></textarea>
+
+
+              <div
+                class="
+                  md:col-span-3
+                  flex
+                  items-center
+                  gap-3
+                  flex-wrap
+                "
+              >
+
+                <button
+                  id="submit-btn"
+                  type="submit"
+                  class="btn-primary"
+                >
+                  Add product
+                </button>
+
+
+                <button
+                  id="cancel-edit-btn"
+                  type="button"
+                  class="
+                    btn-secondary
+                    hidden
+                  "
+                >
+                  Cancel edit
+                </button>
+
+              </div>
+
+
+              <p
+                id="product-msg"
+                class="
+                  message
+                  text-sm
+                  md:col-span-3
+                "
+              ></p>
+
+            </form>
+
+          </div>
+
+        </section>
+
+
+        <!-- ======================================
+             CATALOG
+        ======================================= -->
+
+        <section class="mb-16">
+
+          <div
+            class="
+              border-t
+              card-hairline
+              pt-7
+              mb-6
+            "
+          >
+
+            <p class="section-label">
+              Products
+            </p>
+
+            <h2
+              class="
+                font-display
+                text-2xl
+              "
+            >
+              Catalog
+            </h2>
+
+          </div>
+
+
+          <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Image
+                  </th>
+
+                  <th>
+                    Name
+                  </th>
+
+                  <th>
+                    Gender
+                  </th>
+
+                  <th>
+                    Category
+                  </th>
+
+                  <th>
+                    Price
+                  </th>
+
+                  <th>
+                    Stock
+                  </th>
+
+                  <th class="text-right">
+                    Actions
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody
+                id="product-table-body"
+              ></tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ORDERS
+        ======================================= -->
+
+        <section class="mb-10">
+
+          <div
+            class="
+              border-t
+              card-hairline
+              pt-7
+              mb-6
+            "
+          >
+
+            <p class="section-label">
+              Customer Activity
+            </p>
+
+            <h2
+              class="
+                font-display
+                text-2xl
+              "
+            >
+              Orders
+            </h2>
+
+          </div>
+
+
+          <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Order
+                  </th>
+
+                  <th>
+                    Date
+                  </th>
+
+                  <th>
+                    Customer
+                  </th>
+
+                  <th>
+                    Total
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody
+                id="order-table-body"
+              ></tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+        <!-- ======================================
+             FOOTER NOTE
+        ======================================= -->
+
+        <div
+          class="
+            border-t
+            card-hairline
+            pt-6
+            mt-12
+            text-sm
+            text-stone-500
+          "
+        >
+
+          Shirt & Co. Admin Panel
+
+        </div>
+
+      `;
+
+
+      /* ========================================
+         FORM SUBMIT
+      ======================================== */
+
+      document
+        .getElementById(
+          "product-form"
+        )
+        .addEventListener(
+          "submit",
+          async event => {
+
+            event.preventDefault();
+
+
+            const form =
+              event.target;
+
+
+            const fd =
+              new FormData(form);
+
+
+            const msg =
+              document.getElementById(
+                "product-msg"
+              );
+
+
+            const imageUrl =
+              String(
+                fd.get("image_url") || ""
+              ).trim();
+
+
+            if (
+              !/^https?:\/\//i.test(
+                imageUrl
+              )
+            ) {
+
+              msg.textContent =
+                "Image URL must start with http:// or https://";
+
+
+              msg.className =
+                "message text-sm md:col-span-3 text-red-600";
+
+
+              return;
+
+            }
+
+
+            const body = {
+
+              name:
+                String(
+                  fd.get("name") || ""
+                ).trim(),
+
+              gender:
+                fd.get("gender"),
+
+              category:
+                String(
+                  fd.get("category") || ""
+                ).trim(),
+
+              price:
+                parseFloat(
+                  fd.get("price")
+                ),
+
+              stock:
+                parseInt(
+                  fd.get("stock"),
+                  10
+                ),
+
+              sizes:
+                String(
+                  fd.get("sizes") || ""
+                )
+                  .split(",")
+                  .map(
+                    size =>
+                      size.trim()
+                  )
+                  .filter(Boolean),
+
+              colors:
+                String(
+                  fd.get("colors") || ""
+                )
+                  .split(",")
+                  .map(
+                    color =>
+                      color.trim()
+                  )
+                  .filter(Boolean),
+
+              image_url:
+                imageUrl,
+
+              description:
+                String(
+                  fd.get("description") || ""
+                ).trim()
+
+            };
+
+
+            try {
+
+              if (editingId) {
+
+                await apiFetch(
+                  `/products/${editingId}`,
+                  {
+                    method: "PUT",
+                    auth: true,
+                    body
+                  }
+                );
+
+
+                msg.textContent =
+                  "Product updated successfully.";
+
+              }
+
+              else {
+
+                await apiFetch(
+                  "/products",
+                  {
+                    method: "POST",
+                    auth: true,
+                    body
+                  }
+                );
+
+
+                msg.textContent =
+                  "Product added successfully.";
+
+              }
+
+
+              msg.className =
+                "message text-sm md:col-span-3 text-[var(--moss)]";
+
+
+              exitEditMode();
+
+
+              await loadProducts();
+
+            }
+
+            catch (error) {
+
+              console.error(
+                error
+              );
+
+
+              msg.textContent =
+                error.message ||
+                "Could not save product.";
+
+
+              msg.className =
+                "message text-sm md:col-span-3 text-red-600";
+
+            }
+
+          }
+        );
+
+
+      /* ========================================
+         CANCEL EDIT
+      ======================================== */
+
+      document
+        .getElementById(
+          "cancel-edit-btn"
+        )
+        .addEventListener(
+          "click",
+          () => {
+
+            exitEditMode();
+
+          }
+        );
+
+
+      /* ========================================
+         LOAD DATA
+      ======================================== */
+
+      await loadProducts();
+
+      await loadOrders();
+
+
+      /* ========================================
+         UPDATE STATISTICS
+      ======================================== */
+
+      try {
+
+        const products =
+          await apiFetch(
+            "/products?limit=100&sort=newest"
+          );
+
+
+        document.getElementById(
+          "product-stat"
+        ).textContent =
+          products.total ??
+          products.items.length;
+
+      }
+
+      catch (error) {
+
+        document.getElementById(
+          "product-stat"
+        ).textContent =
+          "—";
+
+      }
+
+
+      try {
+
+        const orders =
+          await apiFetch(
+            "/orders/admin/all",
+            {
+              auth: true
+            }
+          );
+
+
+        document.getElementById(
+          "order-stat"
+        ).textContent =
+          orders.length;
+
+      }
+
+      catch (error) {
+
+        document.getElementById(
+          "order-stat"
+        ).textContent =
+          "—";
+
+      }
+
+    }
+
+
+    /* ==========================================
+       START
+    ========================================== */
+
+    init();
+
+  </script>
+
+</body>
+
+</html>
+

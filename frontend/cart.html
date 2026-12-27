@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shirt & Co. — Your Cart</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            ink: "#1c1f26",
+            linen: "#f4ede0",
+            paper: "#fbf8f1",
+            stone: "#8a8371",
+            hairline: "#ddd4bf",
+            indigo: "#2f4faf",
+            "indigo-deep": "#1f3480",
+            gold: "#e0a02a",
+            "gold-deep": "#b87c14",
+            rust: "#e05a2b",
+            coral: "#f2694f",
+            teal: "#1f8f7a",
+            berry: "#c23566",
+            moss: "#6f8c3f",
+          },
+        },
+        fontFamily: {
+          display: ['"Fraunces"', "ui-serif", "Georgia", "serif"],
+          sans: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --ink: #1c1f26;
+    --linen: #f4ede0;
+    --paper: #fbf8f1;
+    --stone: #8a8371;
+    --hairline: #ddd4bf;
+    --indigo: #2f4faf;
+    --indigo-deep: #1f3480;
+    --gold: #e0a02a;
+    --gold-deep: #b87c14;
+    --rust: #e05a2b;
+    --coral: #f2694f;
+    --teal: #1f8f7a;
+    --berry: #c23566;
+    --moss: #6f8c3f;
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --fast: 0.15s;
+    --lift-shadow: 0 6px 16px -6px rgba(28, 31, 38, 0.28);
+  }
+
+  body { background-color: var(--linen); color: var(--ink); font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+  h1, h2, h3, .font-display { font-family: "Fraunces", ui-serif, Georgia, serif; }
+  *:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+
+  .nav-link { position: relative; font-size: 0.925rem; color: var(--ink); padding: 0.25rem 0.5rem; transition: color var(--fast) var(--ease); }
+  .nav-link::after { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.05rem; height: 1px; background: var(--indigo); transform: scaleX(0); transform-origin: left; transition: transform var(--fast) var(--ease); }
+  .nav-link:hover { color: var(--indigo); }
+  .nav-link:hover::after { transform: scaleX(1); }
+
+  .btn-primary { background-color: var(--ink); color: var(--linen); padding: 0.75rem 1.5rem; font-size: 0.9rem; letter-spacing: 0.02em; border: none; cursor: pointer; transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+  .btn-primary:hover { background-color: var(--indigo-deep); transform: translateY(-1px); box-shadow: var(--lift-shadow); }
+  .btn-primary:active { transform: translateY(0); box-shadow: none; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .btn-secondary { background-color: transparent; color: var(--ink); border: 1px solid var(--ink); padding: 0.7rem 1.4rem; font-size: 0.9rem; cursor: pointer; transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+  .btn-secondary:hover { background-color: var(--ink); color: var(--linen); transform: translateY(-1px); }
+  .btn-secondary:active { transform: translateY(0); }
+
+  .btn-accent { background-color: var(--rust); color: var(--paper); padding: 0.75rem 1.5rem; font-size: 0.9rem; letter-spacing: 0.02em; border: none; cursor: pointer; transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+  .btn-accent:hover { background-color: var(--gold-deep); transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgba(224, 90, 43, 0.45); }
+  .btn-accent:active { transform: translateY(0); box-shadow: none; }
+  .btn-accent:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .price-tag { color: var(--gold); font-weight: 600; }
+  .price-tag--sale { color: var(--rust); font-weight: 600; }
+  .price-tag--was { color: var(--stone); text-decoration: line-through; font-weight: 400; }
+
+  .field { border: 1px solid #c9c3b3; background: var(--paper); padding: 0.65rem 0.85rem; width: 100%; font-size: 0.925rem; transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+  .field:hover { border-color: var(--stone); }
+  .field:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 18%, transparent); }
+
+  .card-hairline { border: 1px solid var(--hairline); transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease); }
+  .card-hairline:hover { border-color: var(--stone); transform: translateY(-2px); box-shadow: var(--lift-shadow); }
+
+  .badge-dot { background-color: var(--indigo); color: white; font-size: 0.65rem; min-width: 1.1rem; height: 1.1rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: 0 0.3rem; }
+
+  .pill { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.01em; padding: 0.2rem 0.55rem; border-radius: 9999px; }
+  .pill--new    { background-color: color-mix(in srgb, var(--teal) 22%, var(--paper));  color: var(--teal); }
+  .pill--sale   { background-color: color-mix(in srgb, var(--rust) 22%, var(--paper));  color: var(--rust); }
+  .pill--limited{ background-color: color-mix(in srgb, var(--berry) 22%, var(--paper)); color: var(--berry); }
+  .pill--stock  { background-color: color-mix(in srgb, var(--moss) 22%, var(--paper));  color: var(--moss); }
+
+  .highlight-coral { background-color: var(--coral); color: var(--paper); }
+
+  .swatch { width: 1.75rem; height: 1.75rem; border-radius: 9999px; border: 1px solid var(--hairline); cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+  .swatch:hover { transform: scale(1.08); }
+  .swatch[aria-checked="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
+
+  .carousel { position: relative; overflow: hidden; border: 1px solid var(--hairline); background: var(--paper); }
+  .carousel-track { display: flex; transition: transform 0.5s var(--ease); }
+  .carousel-slide { flex: 0 0 100%; min-height: 260px; display: flex; flex-direction: column; justify-content: center; padding: 2rem; color: var(--paper); }
+  .carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 2.25rem; height: 2.25rem; border: none; border-radius: 9999px; background: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--paper); font-size: 1.2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease); }
+  .carousel-arrow:hover { background: var(--ink); transform: translateY(-50%) scale(1.06); }
+  .carousel-arrow--prev { left: 0.85rem; }
+  .carousel-arrow--next { right: 0.85rem; }
+  .carousel-dots { position: absolute; left: 0; right: 0; bottom: 0.9rem; display: flex; justify-content: center; gap: 0.4rem; }
+  .carousel-dot { width: 0.45rem; height: 0.45rem; border-radius: 9999px; border: none; background: color-mix(in srgb, var(--paper) 55%, transparent); cursor: pointer; padding: 0; transition: width var(--fast) var(--ease), background-color var(--fast) var(--ease); }
+  .carousel-dot.is-active { width: 1.15rem; background: var(--paper); }
+
+  .qty-input { text-align: center; }
+  .cart-line { transition: opacity var(--fast) var(--ease), transform var(--fast) var(--ease); }
+  .cart-line.is-removing { opacity: 0; transform: translateX(8px); }
+  .remove-btn { transition: color var(--fast) var(--ease); }
+</style>
+</head>
+<body>
+
+<header class="border-b card-hairline">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="index.html" class="font-display text-2xl tracking-tight">Shirt & Co.</a>
+    <nav class="hidden md:flex items-center gap-6">
+      <a href="index.html?gender=men" class="nav-link">Men</a>
+      <a href="index.html?gender=women" class="nav-link">Women</a>
+      <a href="index.html" class="nav-link">All Shirts</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="cart.html" class="nav-link relative">
+        Cart
+        <span id="cart-count" class="badge-dot absolute -top-2 -right-3 hidden">0</span>
+      </a>
+      <div id="nav-account" class="flex items-center gap-3"></div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-6 py-12">
+  <h1 class="font-display text-3xl mb-8">Your cart</h1>
+  <div id="cart-content"><p class="text-stone-500">Loading…</p></div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script>
+function lineRow(item) {
+  return `
+    <div class="cart-line group flex items-center gap-4 py-5 border-b card-hairline" data-key="${item.product_id}|${item.size}|${item.color}">
+      <div class="overflow-hidden w-20 h-24">
+        <img src="${item.image_url}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+      </div>
+      <div class="flex-1">
+        <p class="font-medium">${item.name}</p>
+        <p class="text-sm text-stone-500">Size ${item.size} · ${item.color}</p>
+        <p class="price-tag text-sm mt-1">$${item.price.toFixed(2)}</p>
+      </div>
+      <input type="number" min="0" value="${item.qty}" class="field w-16 qty-input">
+      <p class="w-20 text-right font-medium">$${(item.price * item.qty).toFixed(2)}</p>
+      <button class="text-sm text-stone-500 hover:text-[var(--rust)] remove-btn">Remove</button>
+    </div>`;
+}
+
+async function load() {
+  const el = document.getElementById("cart-content");
+  if (!getToken()) {
+    el.innerHTML = `<p class="text-stone-500">Please <a href="login.html?next=cart.html" class="underline">sign in</a> to see your cart.</p>`;
+    return;
+  }
+  try {
+    const cart = await apiFetch("/cart", { auth: true });
+    if (!cart.items.length) {
+      el.innerHTML = `<p class="text-stone-500">Your cart is empty. <a href="index.html" class="underline">Keep browsing</a>.</p>`;
+      return;
+    }
+    el.innerHTML = `
+      <div id="lines">${cart.items.map(lineRow).join("")}</div>
+      <div class="flex justify-between items-center pt-6">
+        <p class="text-lg">Subtotal</p>
+        <p class="text-lg price-tag">$${cart.subtotal.toFixed(2)}</p>
+      </div>
+      <div class="flex justify-end mt-6">
+        <a href="checkout.html" class="btn-primary">Proceed to checkout</a>
+      </div>
+    `;
+    attachHandlers();
+  } catch (e) {
+    el.innerHTML = `<p class="text-stone-500">${e.message}</p>`;
+  }
+}
+
+function attachHandlers() {
+  document.querySelectorAll(".qty-input").forEach(input => {
+    input.addEventListener("change", async (e) => {
+      const [product_id, size, color] = e.target.closest("[data-key]").dataset.key.split("|");
+      const qty = parseInt(e.target.value, 10);
+      try {
+        await apiFetch("/cart/items", { method: "PUT", auth: true, body: { product_id, size, color, qty } });
+        refreshCartBadge();
+        load();
+      } catch (err) {
+        alert(err.message);
+        load();
+      }
+    });
+  });
+
+  document.querySelectorAll(".remove-btn").forEach(btn => {
+    btn.addEventListener("click", async (e) => {
+      const line = e.target.closest("[data-key]");
+      const [product_id, size, color] = line.dataset.key.split("|");
+      line.classList.add("is-removing");
+      await apiFetch(`/cart/items?product_id=${product_id}&size=${encodeURIComponent(size)}&color=${encodeURIComponent(color)}`, { method: "DELETE", auth: true });
+      refreshCartBadge();
+      load();
+    });
+  });
+}
+
+load();
+</script>
+</body>
+</html>
